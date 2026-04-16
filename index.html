@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>우리 커플은 어떤 강아지일까? 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pink:#ffb7c5;--pink2:#ff8fab;--pink3:#ffd6e0;
+  --green:#b5ead7;--green2:#80c9a8;
+  --yellow:#ffeaa7;--sky:#c7f0ff;
+  --text:#5a3e4b;--text2:#8c6b79;--white:#fffaf9;
+}
+html{background:var(--white)}
+body{
+  font-family:'Nanum Gothic',sans-serif;
+  min-height:100vh;
+  background:linear-gradient(180deg,#ffe8f0 0%,#ffd6e7 20%,#ffecd5 50%,#e8f8ee 80%,#d4f0e0 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:2rem 1rem 4rem;position:relative;overflow-x:hidden;
+}
+.petal{position:fixed;top:-20px;font-size:1.2rem;animation:fall linear infinite;pointer-events:none;z-index:0;opacity:.7}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:.8}100%{transform:translateY(110vh) rotate(360deg);opacity:0}}
+.spring-deco{position:fixed;pointer-events:none;z-index:0;opacity:.22}
+.container{width:100%;max-width:460px;position:relative;z-index:1}
+.screen{display:none}
+.screen.active{display:block;animation:popIn .4s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes popIn{from{opacity:0;transform:scale(.93) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.card{background:rgba(255,255,255,.78);backdrop-filter:blur(10px);border-radius:28px;padding:2rem 1.5rem;border:2px solid rgba(255,183,197,.35);box-shadow:0 8px 32px rgba(255,100,150,.08)}
+.dog-hero{text-align:center;font-size:5rem;margin-bottom:.5rem;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.intro-title{font-family:'Gaegu',cursive;font-size:1.85rem;color:var(--text);text-align:center;line-height:1.35;margin-bottom:.6rem}
+.intro-sub{font-size:.83rem;color:var(--text2);text-align:center;line-height:1.7;margin-bottom:1.5rem}
+.intro-chips{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.chip{font-size:.75rem;padding:.3rem .8rem;border-radius:20px;background:var(--pink3);color:var(--pink2);font-weight:700}
+.btn{display:block;width:100%;padding:.85rem;border-radius:50px;font-family:'Gaegu',cursive;font-size:1.1rem;font-weight:700;cursor:pointer;border:none;transition:all .18s;text-align:center}
+.btn-main{background:linear-gradient(135deg,var(--pink2),#ff6b9d);color:#fff;box-shadow:0 4px 16px rgba(255,100,150,.28)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,100,150,.38)}
+.btn-ghost{background:transparent;color:var(--text2);border:2px solid var(--pink3);margin-top:.6rem;font-size:1rem}
+.btn-ghost:hover{background:var(--pink3)}
+.progress-wrap{margin-bottom:1.5rem}
+.progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+.progress-label{font-size:.78rem;color:var(--text2);font-weight:700}
+.progress-pct{font-family:'Gaegu',cursive;font-size:1rem;color:var(--pink2)}
+.progress-track{width:100%;height:8px;background:rgba(255,183,197,.25);border-radius:4px;overflow:hidden}
+.progress-fill{height:8px;background:linear-gradient(90deg,var(--pink),var(--pink2));border-radius:4px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.axis-badge{display:inline-block;font-size:.68rem;padding:.15rem .65rem;border-radius:12px;font-weight:700;margin-bottom:.5rem}
+.ab-act{background:#ffe0e8;color:#e05080}
+.ab-exp{background:#e0f4ea;color:#2d7a5e}
+.ab-pln{background:#e8e0ff;color:#6040c0}
+.ab-con{background:#fff0d6;color:#b07000}
+.q-num{font-size:.72rem;color:var(--text2);letter-spacing:.1em;margin-bottom:.3rem;font-weight:700}
+.q-text{font-family:'Gaegu',cursive;font-size:1.2rem;color:var(--text);line-height:1.5;margin-bottom:1.4rem;min-height:3.5rem}
+.options{display:flex;flex-direction:column;gap:.65rem}
+.opt{background:rgba(255,255,255,.8);border:2px solid rgba(255,183,197,.35);border-radius:16px;padding:.85rem 1.1rem;color:var(--text);font-size:.87rem;line-height:1.5;cursor:pointer;text-align:left;transition:all .18s;display:flex;align-items:flex-start;gap:.7rem}
+.opt-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--pink3);flex-shrink:0;margin-top:1px;transition:all .18s;display:flex;align-items:center;justify-content:center;font-size:.65rem;color:#fff}
+.opt:hover{border-color:var(--pink2);background:rgba(255,183,197,.1);transform:translateX(3px)}
+.opt.selected{border-color:var(--pink2);background:rgba(255,183,197,.15)}
+.opt.selected .opt-dot{background:var(--pink2);border-color:var(--pink2)}
+.nav{display:flex;gap:.6rem;margin-top:1.4rem}
+.btn-nav{flex:1;padding:.72rem;border-radius:50px;font-family:'Gaegu',cursive;font-size:1rem;font-weight:700;cursor:pointer;transition:all .18s;border:none}
+.btn-next{background:linear-gradient(135deg,var(--pink2),#ff6b9d);color:#fff;box-shadow:0 3px 12px rgba(255,100,150,.22)}
+.btn-next:hover:not(:disabled){transform:translateY(-1px)}
+.btn-next:disabled{opacity:.32;cursor:not-allowed;box-shadow:none}
+.btn-back{background:var(--white);color:var(--text2);border:2px solid var(--pink3);flex:0 0 72px}
+.btn-back:hover:not(:disabled){background:var(--pink3)}
+.btn-back:disabled{opacity:.2;cursor:not-allowed}
+.result-dog{text-align:center;font-size:5.5rem;margin-bottom:.3rem;animation:wiggle 1.2s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.result-eyebrow{font-size:.72rem;color:var(--text2);text-align:center;letter-spacing:.12em;margin-bottom:.4rem;font-weight:700}
+.result-name{font-family:'Gaegu',cursive;font-size:1.9rem;font-weight:700;color:var(--text);text-align:center;margin-bottom:.4rem;line-height:1.2}
+.result-badges{display:flex;justify-content:center;gap:.4rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.badge{font-size:.72rem;padding:.2rem .7rem;border-radius:20px;font-weight:700}
+.ba{background:var(--pink3);color:var(--pink2)}
+.bb{background:var(--yellow);color:#c07800}
+.bc{background:var(--green);color:#2d7a5e}
+.bd{background:var(--sky);color:#1a6fa0}
+.result-divider{border:none;height:1.5px;background:linear-gradient(90deg,transparent,var(--pink3),transparent);margin:1rem 0}
+.result-desc{font-size:.88rem;color:var(--text2);line-height:1.75;margin-bottom:1.2rem;text-align:center}
+.rsec{border-radius:16px;padding:1rem 1.1rem;margin-bottom:.75rem}
+.rsec-pink{background:rgba(255,214,224,.2)}
+.rsec-green{background:rgba(181,234,215,.2)}
+.rsec-yellow{background:rgba(255,234,167,.2)}
+.rsec-sky{background:rgba(199,240,255,.2)}
+.sec-title{font-family:'Gaegu',cursive;font-size:.92rem;font-weight:700;margin-bottom:.55rem}
+.tc-pink{color:var(--pink2)}.tc-green{color:var(--green2)}.tc-yellow{color:#c07800}.tc-sky{color:#1a6fa0}
+.tips{display:flex;flex-direction:column;gap:.45rem}
+.tip{display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:var(--text2);line-height:1.55}
+.tip-icon{flex-shrink:0;margin-top:1px}
+.sec-text{font-size:.83rem;color:var(--text2);line-height:1.65}
+.compat{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.4rem}
+.compat-item{border-radius:12px;padding:.65rem .8rem;text-align:center}
+.compat-emoji{font-size:1.5rem;margin-bottom:.2rem}
+.compat-name{font-size:.74rem;color:var(--text);font-weight:700}
+.compat-desc{font-size:.68rem;color:var(--text2);margin-top:.1rem}
+.score-bars{display:flex;flex-direction:column;gap:.6rem;margin-top:.4rem}
+.sbar-row{display:flex;align-items:center;gap:.6rem}
+.sbar-label{font-size:.74rem;color:var(--text2);width:4.8rem;flex-shrink:0;text-align:right}
+.sbar-track{flex:1;height:7px;background:rgba(255,183,197,.2);border-radius:4px;overflow:hidden}
+.sbar-fill{height:7px;border-radius:4px;transition:width .9s cubic-bezier(.4,0,.2,1) .2s}
+.sf-pink{background:linear-gradient(90deg,#ffb7c5,#ff8fab)}
+.sf-green{background:linear-gradient(90deg,#b5ead7,#80c9a8)}
+.sf-purple{background:linear-gradient(90deg,#d4c5f9,#9b7fe8)}
+.sf-yellow{background:linear-gradient(90deg,#ffeaa7,#f4c430)}
+.sbar-pct{font-size:.72rem;color:var(--text2);width:2.2rem;text-align:right}
+.share-hint{font-size:.78rem;color:var(--text2);text-align:center;margin:.8rem 0 .6rem}
+@media(max-width:400px){.intro-title{font-size:1.6rem}.q-text{font-size:1.1rem}.result-name{font-size:1.65rem}}
+</style>
+</head>
+<body>
+
+<div class="petal" style="left:5%;animation-duration:7s;animation-delay:0s">🌸</div>
+<div class="petal" style="left:14%;animation-duration:9s;animation-delay:1.2s">🌺</div>
+<div class="petal" style="left:27%;animation-duration:6.5s;animation-delay:2.8s">🌸</div>
+<div class="petal" style="left:42%;animation-duration:8s;animation-delay:.4s">🌼</div>
+<div class="petal" style="left:56%;animation-duration:7.5s;animation-delay:3.2s">🌸</div>
+<div class="petal" style="left:70%;animation-duration:6s;animation-delay:1.7s">🌺</div>
+<div class="petal" style="left:83%;animation-duration:9s;animation-delay:4.1s">🌸</div>
+<div class="petal" style="left:93%;animation-duration:7.2s;animation-delay:2.3s">🌼</div>
+<div class="spring-deco" style="top:4%;left:2%;font-size:2.2rem">🌷</div>
+<div class="spring-deco" style="top:7%;right:2%;font-size:1.9rem">🌱</div>
+<div class="spring-deco" style="bottom:9%;left:2%;font-size:2rem">🦋</div>
+<div class="spring-deco" style="bottom:7%;right:3%;font-size:1.9rem">🌻</div>
+
+<div class="container">
+
+  <div id="intro" class="screen active">
+    <div class="card">
+      <div class="dog-hero">🐶🌸🐾</div>
+      <h1 class="intro-title">우리 커플은<br>어떤 강아지일까?</h1>
+      <p class="intro-sub">20개의 질문으로 우리 커플 유형을 정밀하게 알아봐요 🐾<br>에너지·표현·계획·갈등 4가지 축으로 분석해요!</p>
+      <div class="intro-chips">
+        <span class="chip">🌸 봄 한정 테스트</span>
+        <span class="chip">💑 커플 전용</span>
+        <span class="chip">🐶 4가지 유형</span>
+        <span class="chip">📊 20문항 정밀 분석</span>
+      </div>
+      <button class="btn btn-main" onclick="startTest()">우리 커플 알아보기 🐾</button>
+    </div>
+  </div>
+
+  <div id="quiz" class="screen">
+    <div class="card">
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <span class="progress-label" id="qlabel">질문 1 / 20</span>
+          <span class="progress-pct" id="qpct">0%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+      </div>
+      <div id="qaxis"></div>
+      <div class="q-num" id="qnum"></div>
+      <div class="q-text" id="qtext"></div>
+      <div class="options" id="opts"></div>
+      <div class="nav">
+        <button class="btn-nav btn-back" id="back-btn" onclick="goBack()" disabled>← 이전</button>
+        <button class="btn-nav btn-next" id="next-btn" onclick="goNext()" disabled>다음 →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="result" class="screen">
+    <div class="card">
+      <div class="result-dog" id="r-emoji"></div>
+      <div class="result-eyebrow">우리 커플 유형</div>
+      <div class="result-name" id="r-name"></div>
+      <div class="result-badges" id="r-badges"></div>
+      <hr class="result-divider">
+      <p class="result-desc" id="r-desc"></p>
+      <div class="rsec rsec-pink">
+        <div class="sec-title tc-pink">📊 우리 커플 성향 분석</div>
+        <div class="score-bars" id="r-bars"></div>
+      </div>
+      <div class="rsec rsec-pink">
+        <div class="sec-title tc-pink">💑 우리 커플의 특징</div>
+        <div class="tips" id="r-tips"></div>
+      </div>
+      <div class="rsec rsec-green">
+        <div class="sec-title tc-green">🌸 잘 맞는 데이트</div>
+        <div class="sec-text" id="r-dates"></div>
+      </div>
+      <div class="rsec rsec-yellow">
+        <div class="sec-title tc-yellow">💛 이런 점 주의해요</div>
+        <div class="sec-text" id="r-caution"></div>
+      </div>
+      <div class="rsec rsec-sky">
+        <div class="sec-title tc-sky">🐾 다른 유형과의 궁합</div>
+        <div class="compat" id="r-compat"></div>
+      </div>
+      <p class="share-hint">🐾 친구 커플에게도 공유해보세요!</p>
+      <button class="btn btn-main" onclick="copyLink()">링크 공유하기 🔗</button>
+      <button class="btn btn-ghost" onclick="restart()">다시 테스트하기</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const Q = [
+  // ACT 축 (5문항) — 활동적 vs 안정 추구
+  {axis:"ACT",lbl:"에너지 스타일",cls:"ab-act",
+   text:"주말에 아무 계획이 없을 때 우리 커플은?",
+   a:{l:"🚶 일단 나가! 걸으면서 뭔가 생기겠지",v:"AA"},
+   b:{l:"🛋️ 집에서 같이 뒹굴뒹굴이 진리야",v:"AB"}},
+  {axis:"ACT",lbl:"에너지 스타일",cls:"ab-act",
+   text:"데이트 장소를 고를 때 우리는?",
+   a:{l:"🗺️ 처음 가보는 새로운 곳! 설레잖아",v:"AA"},
+   b:{l:"🏠 익숙하고 편한 단골집이 최고야",v:"AB"}},
+  {axis:"ACT",lbl:"에너지 스타일",cls:"ab-act",
+   text:"연인이 '오늘 뭐 해?' 물어봤을 때 나는?",
+   a:{l:"🎉 당장 만나자! 뭐든 같이 하자",v:"AA"},
+   b:{l:"🌙 오늘은 각자 쉬고 주말에 만나자",v:"AB"}},
+  {axis:"ACT",lbl:"에너지 스타일",cls:"ab-act",
+   text:"기념일에 우리 커플은?",
+   a:{l:"✨ 특별한 이벤트! 레스토랑 예약에 깜짝 선물",v:"AA"},
+   b:{l:"🕯️ 집에서 조용히 둘이만 보내는 게 좋아",v:"AB"}},
+  {axis:"ACT",lbl:"에너지 스타일",cls:"ab-act",
+   text:"연인과 함께하는 시간이 많아지면?",
+   a:{l:"⚡ 더 신나고 에너지가 생겨",v:"AA"},
+   b:{l:"😌 좋긴 한데 가끔 혼자만의 시간도 필요해",v:"AB"}},
+
+  // EXP 축 (5문항) — 표현형 vs 차분형
+  {axis:"EXP",lbl:"애정 표현 방식",cls:"ab-exp",
+   text:"연인에게 애정을 표현할 때 나는?",
+   a:{l:"💬 말로 직접! '사랑해'를 자주 해야 해",v:"EA"},
+   b:{l:"🤝 말보다 옆에 있어주는 게 내 방식이야",v:"EB"}},
+  {axis:"EXP",lbl:"애정 표현 방식",cls:"ab-exp",
+   text:"연인이 힘들다고 할 때 나는?",
+   a:{l:"🫂 바로 달려가서 안아주고 얘기 들어줘",v:"EA"},
+   b:{l:"🌿 조용히 옆에 있어줌, 그게 최선인 것 같아",v:"EB"}},
+  {axis:"EXP",lbl:"애정 표현 방식",cls:"ab-exp",
+   text:"우리 커플 SNS는?",
+   a:{l:"📸 데이트마다 찍어서 같이 올려, 추억 남기기",v:"EA"},
+   b:{l:"🙈 우리만 알면 됐지, 굳이 올리진 않아",v:"EB"}},
+  {axis:"EXP",lbl:"애정 표현 방식",cls:"ab-exp",
+   text:"연인이 새 옷을 입고 왔을 때 나는?",
+   a:{l:"😍 바로 '너무 예쁘다!' 크게 반응해줘",v:"EA"},
+   b:{l:"👀 이쁜 건 알지만 말로 표현하는 게 어색해",v:"EB"}},
+  {axis:"EXP",lbl:"애정 표현 방식",cls:"ab-exp",
+   text:"연인에게 연락하는 빈도는?",
+   a:{l:"📱 하루에도 여러 번, 생각나면 바로 연락해",v:"EA"},
+   b:{l:"📨 할 말 있을 때 위주로, 자주 안 해도 돼",v:"EB"}},
+
+  // PLN 축 (5문항) — 계획형 vs 즉흥형
+  {axis:"PLN",lbl:"데이트 스타일",cls:"ab-pln",
+   text:"여행을 계획할 때 우리 커플은?",
+   a:{l:"📋 숙소·일정·맛집 전부 미리 짜야 안심돼",v:"PA"},
+   b:{l:"🌊 방향만 잡고 즉흥적으로 가는 게 재밌어",v:"PB"}},
+  {axis:"PLN",lbl:"데이트 스타일",cls:"ab-pln",
+   text:"오늘 저녁 데이트 장소, 어떻게 결정해?",
+   a:{l:"🗓️ 전날 미리 어디 갈지 정해두는 편이야",v:"PA"},
+   b:{l:"🎲 그냥 만나서 걷다가 끌리는 데 들어가자",v:"PB"}},
+  {axis:"PLN",lbl:"데이트 스타일",cls:"ab-pln",
+   text:"맛집을 고를 때 우리는?",
+   a:{l:"⭐ 미리 찾아보고 예약까지 해두는 스타일",v:"PA"},
+   b:{l:"🚶 걷다가 분위기 좋아 보이면 들어가는 스타일",v:"PB"}},
+  {axis:"PLN",lbl:"데이트 스타일",cls:"ab-pln",
+   text:"주말 계획을 잡을 때 나는?",
+   a:{l:"📅 월요일부터 주말 뭐 할지 생각해둬",v:"PA"},
+   b:{l:"🌀 금요일 저녁에 즉흥으로 정하는 편이야",v:"PB"}},
+  {axis:"PLN",lbl:"데이트 스타일",cls:"ab-pln",
+   text:"데이트 중 예상치 못한 변수가 생겼을 때?",
+   a:{l:"😟 계획이 틀어지면 좀 당황스럽고 스트레스야",v:"PA"},
+   b:{l:"😄 오히려 재밌을 것 같은데? 적응하면 되지",v:"PB"}},
+
+  // CON 축 (5문항) — 공감형 vs 해결형
+  {axis:"CON",lbl:"갈등 해결 방식",cls:"ab-con",
+   text:"싸우고 나서 화해하는 우리 방식은?",
+   a:{l:"💬 바로 말로 풀자, 쌓아두면 안 돼",v:"CA"},
+   b:{l:"🌙 시간이 지나면 자연스럽게 풀려",v:"CB"}},
+  {axis:"CON",lbl:"갈등 해결 방식",cls:"ab-con",
+   text:"연인이 고민을 털어놓을 때 나는?",
+   a:{l:"🤔 '왜 그랬어?', '이렇게 해봐' 해결책 제시",v:"CA"},
+   b:{l:"👂 일단 다 들어주고 '많이 힘들었겠다'",v:"CB"}},
+  {axis:"CON",lbl:"갈등 해결 방식",cls:"ab-con",
+   text:"연인과 의견이 다를 때 나는?",
+   a:{l:"⚡ 바로 내 의견 말하고 논리적으로 설득해",v:"CA"},
+   b:{l:"🌸 일단 상대 말 다 듣고 천천히 얘기해",v:"CB"}},
+  {axis:"CON",lbl:"갈등 해결 방식",cls:"ab-con",
+   text:"연인이 실수를 했을 때 나는?",
+   a:{l:"📌 왜 그랬는지 파악하고 다음에 어떻게 할지 얘기해",v:"CA"},
+   b:{l:"💝 일단 괜찮아, 다음엔 잘 될 거야 하고 안아줘",v:"CB"}},
+  {axis:"CON",lbl:"갈등 해결 방식",cls:"ab-con",
+   text:"연인이 비슷한 고민을 반복해서 얘기할 때?",
+   a:{l:"💡 근본적인 원인을 해결해야 한다고 생각해",v:"CA"},
+   b:{l:"🫶 그냥 또 들어줘, 말하고 싶은 거잖아",v:"CB"}}
+];
+
+const TYPES = {
+  "활표":{
+    name:"황금 리트리버 커플",emoji:"🐕🌻🐕",
+    badges:[{t:"활동적",c:"ba"},{t:"표현 만렙",c:"bb"},{t:"에너지 넘침",c:"bc"}],
+    desc:"어디서든 빛나는 황금 리트리버처럼, 밝고 에너지 넘치는 커플이에요! 함께 있으면 항상 웃음이 끊이질 않고 주변까지 환하게 만드는 타입이에요 🌟",
+    tips:[
+      {i:"🌈",t:"새로운 도전을 항상 함께! 처음 해보는 경험을 즐겨요"},
+      {i:"💬",t:"감정 표현이 풍부해서 오해가 잘 안 생겨요"},
+      {i:"🎉",t:"이벤트와 깜짝 선물을 좋아해요. 평범한 날도 특별하게 만들죠"},
+      {i:"⚡",t:"에너지가 넘쳐 가끔 서로 페이스 조절이 필요해요"}
+    ],
+    dates:"놀이공원 🎡, 캠핑 ⛺, 스포츠 활동 🎾, 팝업스토어 탐방, 드라이브 🚗",
+    caution:"둘 다 에너지가 높아서 '오늘은 쉬자'는 말을 먼저 꺼내기 어려울 수 있어요. 충전 시간도 의식적으로 챙기세요.",
+    compat:[{e:"🐩",n:"푸들 커플",d:"완벽 궁합 ✨",bg:"rgba(255,183,197,.2)"},{e:"🐺",n:"시바 커플",d:"자극제가 돼줘요",bg:"rgba(199,240,255,.2)"}]
+  },
+  "활침":{
+    name:"골든x시바 커플",emoji:"🐕🌸🐕",
+    badges:[{t:"활동적",c:"ba"},{t:"균형형",c:"bb"},{t:"서로 다른 매력",c:"bc"}],
+    desc:"활발한 파트너와 차분한 파트너가 만난 절묘한 조합! 한 명이 끌어주면 한 명이 안정적으로 지탱해주는 시너지가 있어요 🌸",
+    tips:[
+      {i:"⚖️",t:"한쪽은 적극적, 한쪽은 안정적 — 균형이 딱 맞아요"},
+      {i:"💡",t:"아이디어는 활발한 쪽, 실행 안정성은 차분한 쪽에서 나와요"},
+      {i:"🤝",t:"표현 방식이 달라도 마음은 같다는 걸 서로 알고 있어요"},
+      {i:"🌱",t:"'왜 더 적극적이지 않아?' 하는 답답함은 미리 대화로 풀어요"}
+    ],
+    dates:"액티비티 + 카페 조합 ☕, 낮엔 놀고 저녁엔 집에서 쉬기, 도심 산책 🌸",
+    caution:"활동량 기대치가 다를 수 있어요. '오늘 뭐 해?' 질문에 서로 다른 답을 갖고 있을 수 있으니 미리 조율하세요.",
+    compat:[{e:"🌟",n:"서로의 빈칸",d:"채워주는 사이",bg:"rgba(255,234,167,.2)"},{e:"💬",n:"대화량 차이",d:"조율이 필요해요",bg:"rgba(181,234,215,.2)"}]
+  },
+  "안표":{
+    name:"말티즈x코기 커플",emoji:"🐾🌺🐾",
+    badges:[{t:"안정 추구",c:"ba"},{t:"표현 풍부",c:"bb"},{t:"달콤한 일상",c:"bc"}],
+    desc:"편안한 일상 속에서 달콤하게 사랑을 표현하는 커플이에요. 조용하지만 따뜻하고, 작은 것에서 행복을 찾는 감성이 넘쳐요 🌺",
+    tips:[
+      {i:"🏡",t:"함께하는 집콕 시간을 가장 소중하게 여겨요"},
+      {i:"💌",t:"말로도, 행동으로도 애정 표현이 세심하고 따뜻해요"},
+      {i:"🕯️",t:"화려하지 않아도 매일이 따뜻하게 쌓이는 관계예요"},
+      {i:"🔋",t:"너무 안정만 추구하다 보면 권태기가 올 수 있어요"}
+    ],
+    dates:"홈카페 ☕, 동네 산책 🌸, 함께 요리하기 🍳, 넷플릭스 마라톤 🎬",
+    caution:"안정적인 패턴이 자칫 지루함으로 느껴질 수 있어요. 한 달에 한 번은 새로운 곳을 같이 도전해보세요.",
+    compat:[{e:"🌙",n:"안정 속에서",d:"사랑이 깊어져요",bg:"rgba(255,183,197,.2)"},{e:"✨",n:"가끔은 이벤트",d:"설렘 충전 필수",bg:"rgba(255,234,167,.2)"}]
+  },
+  "안침":{
+    name:"시바이누 커플",emoji:"🐺🍃🐺",
+    badges:[{t:"조용한 깊이",c:"ba"},{t:"믿음형",c:"bb"},{t:"말 없어도 통해",c:"bc"}],
+    desc:"말이 없어도 눈빛만으로 통하는 시바이누 커플! 조용하지만 서로에 대한 신뢰와 안정감이 누구보다 깊어요. 같이 있어도 편안한, 진짜 '편한 사이'죠 🍃",
+    tips:[
+      {i:"🌳",t:"말 없이도 함께 있는 것 자체가 행복. 조용한 공존의 달인이에요"},
+      {i:"🔒",t:"신뢰와 안정감이 이 커플의 가장 큰 강점이에요"},
+      {i:"🤫",t:"감정을 드러내지 않아도 서로 알아줘요. 눈치력 만렙"},
+      {i:"💬",t:"가끔은 직접 말로 표현해보는 연습이 필요해요"}
+    ],
+    dates:"책방 투어 📚, 조용한 카페 ☕, 미술관·전시 🎨, 늦은 밤 드라이브 🌙",
+    caution:"감정을 말로 표현하지 않으면 오해가 쌓일 수 있어요. '괜찮아'가 진짜 괜찮은 건지 가끔은 물어봐 주세요.",
+    compat:[{e:"🌿",n:"깊은 유대감",d:"최고의 강점",bg:"rgba(181,234,215,.2)"},{e:"🗣️",n:"표현 늘리기",d:"가끔은 말해줘요",bg:"rgba(255,183,197,.2)"}]
+  }
+};
+
+let ans = {}, cur = 0;
+
+function calcScores() {
+  const s = {AA:0,AB:0,EA:0,EB:0,PA:0,PB:0,CA:0,CB:0};
+  Q.forEach((q,i) => { if(ans[i]!==undefined) s[ans[i]==='A'?q.a.v:q.b.v]++; });
+  return s;
+}
+
+function getKey(s) {
+  return (s.AA>=s.AB?'활':'안') + (s.EA>=s.EB?'표':'침');
+}
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById(id);
+  el.classList.add('active');
+  el.style.animation='none';el.offsetHeight;el.style.animation='';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function startTest(){show('quiz');renderQ()}
+
+function renderQ(){
+  const q=Q[cur];
+  const pct=Math.round((cur/Q.length)*100);
+  document.getElementById('qlabel').textContent=`질문 ${cur+1} / ${Q.length}`;
+  document.getElementById('qpct').textContent=pct+'%';
+  document.getElementById('prog').style.width=pct+'%';
+  document.getElementById('qaxis').innerHTML=`<span class="axis-badge ${q.cls}">${q.lbl}</span>`;
+  document.getElementById('qnum').textContent=`Q${cur+1}`;
+  document.getElementById('qtext').textContent=q.text;
+  const sel=ans[cur];
+  document.getElementById('opts').innerHTML=['A','B'].map((v,i)=>{
+    const o=i===0?q.a:q.b; const isSel=sel===v;
+    return `<button class="opt${isSel?' selected':''}" onclick="pick('${v}')">
+      <span class="opt-dot">${isSel?'✓':''}</span><span>${o.l}</span></button>`;
+  }).join('');
+  document.getElementById('next-btn').disabled=!sel;
+  document.getElementById('back-btn').disabled=cur===0;
+  document.getElementById('next-btn').textContent=cur===Q.length-1?'결과 보기 🐾':'다음 →';
+}
+
+function pick(v){
+  ans[cur]=v;
+  document.querySelectorAll('.opt').forEach((el,i)=>{
+    const isSel=(i===0&&v==='A')||(i===1&&v==='B');
+    el.classList.toggle('selected',isSel);
+    el.querySelector('.opt-dot').textContent=isSel?'✓':'';
+  });
+  document.getElementById('next-btn').disabled=false;
+}
+
+function goNext(){
+  if(!ans[cur])return;
+  if(cur===Q.length-1){showResult();return;}
+  cur++;renderQ();
+}
+function goBack(){if(cur>0){cur--;renderQ();}}
+
+function showResult(){
+  const s=calcScores();
+  const key=getKey(s);
+  const t=TYPES[key]||TYPES['활표'];
+  document.getElementById('r-emoji').textContent=t.emoji;
+  document.getElementById('r-name').textContent=t.name;
+  document.getElementById('r-badges').innerHTML=t.badges.map(b=>`<span class="badge ${b.c}">${b.t}</span>`).join('');
+  document.getElementById('r-desc').textContent=t.desc;
+
+  const bars=[
+    {l:"활동적",p:Math.round(s.AA/(s.AA+s.AB||1)*100),c:"sf-pink"},
+    {l:"표현형",p:Math.round(s.EA/(s.EA+s.EB||1)*100),c:"sf-green"},
+    {l:"계획형",p:Math.round(s.PA/(s.PA+s.PB||1)*100),c:"sf-purple"},
+    {l:"즉각대화",p:Math.round(s.CA/(s.CA+s.CB||1)*100),c:"sf-yellow"}
+  ];
+  document.getElementById('r-bars').innerHTML=bars.map(b=>
+    `<div class="sbar-row"><span class="sbar-label">${b.l}</span>
+    <div class="sbar-track"><div class="sbar-fill ${b.c}" style="width:${b.p}%"></div></div>
+    <span class="sbar-pct">${b.p}%</span></div>`).join('');
+
+  document.getElementById('r-tips').innerHTML=t.tips.map(tip=>
+    `<div class="tip"><span class="tip-icon">${tip.i}</span><span>${tip.t}</span></div>`).join('');
+  document.getElementById('r-dates').textContent=t.dates;
+  document.getElementById('r-caution').textContent=t.caution;
+  document.getElementById('r-compat').innerHTML=t.compat.map(c=>
+    `<div class="compat-item" style="background:${c.bg}">
+    <div class="compat-emoji">${c.e}</div>
+    <div class="compat-name">${c.n}</div>
+    <div class="compat-desc">${c.d}</div></div>`).join('');
+
+  show('result');
+}
+
+function restart(){ans={};cur=0;show('intro');}
+
+function copyLink(){
+  navigator.clipboard.writeText(window.location.href).then(()=>{
+    const btn=event.target; const orig=btn.textContent;
+    btn.textContent='복사 완료! 🐾';
+    setTimeout(()=>btn.textContent=orig,2000);
+  }).catch(()=>prompt('링크를 복사하세요:',window.location.href));
+}
+</script>
+</body>
+</html>
